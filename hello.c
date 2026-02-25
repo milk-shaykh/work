@@ -1,27 +1,31 @@
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 
-struct car{
-        char *name;
-        float price;
-        int speed;
-};
-
-int my_strlen(char *s){
-        int count = 0;
-        while (s[count] != '\0')
-                count++;
-        return count;
+char *readline(FILE* fp){
+	int count = 0;
+	int buflen = 20;
+	char *buf = malloc(buflen * sizeof(char));
+	int c = 0;
+	while (c != -1 || c != 10) {
+		if (count == buflen) {
+			buflen *= 2;
+			char *temp = realloc(buf, buflen * sizeof(char));
+			if (temp == NULL) {
+				printf("Error Occured!\n");
+			} else {
+				buf = temp;
+			}
+		}
+		c = fgetc(fp);
+		buf[count++] = c;
+	}
+	buf[count-1] = '\0';
+	return buf;
 }
 
-int main(void){
-        char s[] = "Hello World";
-        char t[100];
-        printf("%d\n", my_strlen(s));
-        strcpy(t, s);
-        t[0] = 'z';
-        printf("%s", s);
-        printf("%s", t);
-        struct car saturn = {"Saturn", 16000.99, 175};
-        struct car hello = {.speed = 175, .name = "HELLO", .price = 1234.99};
+int main(void) {
+    FILE *fp;
+	fp = fopen("another.txt", "r");
+	printf("%s\n",readline(fp));
 }

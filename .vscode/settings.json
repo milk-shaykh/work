@@ -321,7 +321,10 @@
                     "settings": { "foreground": "#B267E6" }
                 }
             ]
-        }
+        },
+        "python-envs.defaultEnvManager": "ms-python.python:system",
+        "python-envs.pythonProjects": [],
+        "editor.stickyTabStops": true
     }
 
 // "tokenColors": [
